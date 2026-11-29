@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Compare creators — PROFILE-X{% endblock %}
+{% block content %}
+<section class="page-heading wrap"><div class="eyebrow">PROFILE INTELLIGENCE / COMPARISON</div><h1>Creator <span>face-off.</span></h1><p>Put two public TikTok profiles side by side.</p></section>
+<section class="wrap compare-wrap">
+<form id="compare-form" class="compare-form panel"><label>CREATOR ONE<input id="compare-a" placeholder="@username" required></label><span class="versus">VS</span><label>CREATOR TWO<input id="compare-b" placeholder="@username" required></label><button class="primary-button" type="submit">Compare profiles ↗</button></form>
+<div id="compare-error" class="notice error hidden"></div><div id="compare-results" class="compare-results hidden"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/compare.js') }}"></script>{% endblock %}

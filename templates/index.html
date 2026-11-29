@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero wrap">
+  <div class="eyebrow"><i></i> THE CREATOR INTELLIGENCE TOOL</div>
+  <h1>Every creator.<br><span>One search away.</span></h1>
+  <p class="hero-copy">Explore public TikTok profiles, understand creator performance and turn profile stats into useful insights.</p>
+  <form class="searchbar" id="search-form">
+    <span class="at-sign">@</span><input id="username" autocomplete="off" maxlength="150" placeholder="Enter a TikTok username" aria-label="TikTok username">
+    <button type="submit" id="search-button">Analyze profile <b>↗</b></button>
+  </form>
+  <div class="search-hint"><span>↳</span> Try a username or paste a TikTok profile link</div>
+  <div class="hero-meta"><span><i class="dot"></i> No login required</span><span>Public profile data only</span><span>Fast creator insights</span></div>
+  <div id="search-error" class="notice error hidden" role="alert"></div>
+</section>
+<section class="preview-section wrap">
+  <div class="section-top"><div><div class="eyebrow">BUILT FOR CURIOSITY</div><h2>More than a profile lookup.</h2></div><span class="section-index">01 / OVERVIEW</span></div>
+  <div class="feature-grid">
+    <article class="feature-card feature-large"><div class="feature-icon">⌁</div><span class="card-kicker">01 / PROFILE INTELLIGENCE</span><h3>Know the numbers<br>behind the name.</h3><p>Followers, likes, following, videos, bio and verification in one clean view.</p><div class="mini-stats"><div><strong>Followers</strong><b>—</b></div><div><strong>Total likes</strong><b>—</b></div><div><strong>Videos</strong><b>—</b></div></div></article>
+    <article class="feature-card"><div class="feature-icon">↗</div><span class="card-kicker">02 / PERFORMANCE</span><h3>Creator analytics.</h3><p>Understand average views, likes and estimated engagement from available recent videos.</p><div class="bars"><i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:76%"></i><i style="height:62%"></i><i style="height:92%"></i><i style="height:72%"></i><i style="height:100%"></i></div></article>
+    <article class="feature-card"><div class="feature-icon">⇄</div><span class="card-kicker">03 / COMPARISON</span><h3>Creator vs creator.</h3><p>Compare two public profiles side by side and see how their metrics stack up.</p><a class="text-link" href="/discover">Explore creator directory <b>↗</b></a></article>
+  </div>
+</section>
+{% if recent %}
+<section class="recent-section wrap"><div class="section-top"><div><div class="eyebrow">YOUR LOCAL ACTIVITY</div><h2>Recently searched</h2></div><span class="section-index">STORED ON THIS SERVER</span></div><div class="recent-list">{% for item in recent %}<a href="/profile/{{ item.username }}" class="recent-item"><span class="recent-avatar">{{ item.display_name[:1]|upper }}</span><span><b>{{ item.display_name }}</b><small>@{{ item.username }}</small></span><span class="recent-count">{{ "{:,}".format(item.followers) }} followers</span><span>↗</span></a>{% endfor %}</div></section>
+{% endif %}
+<section class="bottom-cta wrap"><div><div class="eyebrow">YOUR NEXT DISCOVERY STARTS HERE</div><h2>Find the signal<br>in the scroll.</h2></div><a href="#search" class="round-link">↑</a></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}"></script>{% endblock %}

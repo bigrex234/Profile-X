@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}@{{ username }} — PROFILE-X{% endblock %}
+{% block content %}
+<section class="page-heading wrap"><div class="eyebrow">PROFILE INTELLIGENCE / SEARCH RESULT</div><h1>Creator <span>overview.</span></h1><p>Public profile information and available performance signals.</p></section>
+<section class="wrap results-wrap">
+  <div id="profile-loading" class="loading-panel"><div class="loader"></div><b>Analyzing @{{ username }}</b><span>Fetching available public profile data…</span></div>
+  <div id="profile-error" class="notice error hidden"></div>
+  <div id="profile-result" class="hidden">
+    <div class="profile-header panel"><img id="avatar" class="avatar" alt="Profile picture"><div class="profile-identity"><div class="identity-name"><h2 id="display-name"></h2><span id="verified" class="verified hidden">✓ VERIFIED</span></div><span id="handle" class="muted"></span><p id="bio"></p><a id="profile-link" class="text-link" target="_blank" rel="noopener">Open TikTok profile ↗</a></div><button id="copy-profile" class="outline-button">Copy profile link</button></div>
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="report-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0">
+      <button id="refresh-profile" class="outline-button">Refresh live data ↻</button>
+      <a id="download-report" class="outline-button" href="/api/report/{{ username }}.pdf">Download PDF report ↓</a>
+    </div>
+    <div class="section-top analytics-heading"><div><div class="eyebrow">PERFORMANCE SNAPSHOT</div><h2>Creator analytics</h2></div><span class="section-index">BASED ON RETURNED VIDEOS</span></div>
+    <div class="analytics-grid" id="analytics-grid"></div>
+    <p class="disclaimer" id="analytics-note"></p>
+    <div class="section-top"><div><div class="eyebrow">HISTORICAL INTELLIGENCE</div><h2>Growth over time</h2></div></div>
+    <div class="panel history-panel" style="padding:22px"><div id="history-summary" class="disclaimer">Loading stored snapshots…</div><div id="history-chart" class="history-chart"></div></div>
+    <div class="section-top"><div><div class="eyebrow">PERFORMANCE SIGNAL</div><h2>Top-performing video</h2></div></div>
+    <div id="top-video" class="panel" style="padding:20px">Calculating from returned videos…</div>
+    <div class="section-top"><div><div class="eyebrow">CONTENT</div><h2>Recent videos</h2></div></div>
+    <div class="video-grid" id="video-grid"></div>
+    <div class="empty-videos hidden" id="empty-videos">No recent video data was returned by the provider.</div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>window.PROFILE_USERNAME={{ username|tojson }};</script><script src="{{ url_for('static', filename='js/profile.js') }}"></script>{% endblock %}

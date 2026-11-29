@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Creator discovery — PROFILE-X{% endblock %}
+{% block content %}
+<section class="page-heading wrap"><div class="eyebrow">PROFILE INTELLIGENCE / LOCAL DISCOVERY</div><h1>Creator <span>directory.</span></h1><p>Explore creators previously analyzed on this PROFILE-X installation.</p></section>
+<section class="wrap results-wrap">
+  <div class="panel" style="padding:24px">
+    <div class="searchbar" style="margin:0"><input id="directory-query" placeholder="Search saved creators by name or username"><button id="directory-search">Search ↗</button></div>
+    <div class="section-top"><div><div class="eyebrow">LOCAL LEADERBOARD</div><h2>Creator rankings</h2></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="directory-sort" class="outline-button"><option value="followers">Followers</option><option value="likes">Total likes</option><option value="video_count">Video count</option><option value="searched_at">Recently analyzed</option></select><input id="directory-category" class="outline-button" placeholder="Filter category"></div>
+    </div>
+    <p class="disclaimer" id="directory-scope">Loading local creator directory…</p>
+    <div id="directory-list" class="recent-list"></div>
+    <div id="directory-empty" class="empty-videos hidden">No saved creators yet. Analyze a public TikTok username first.</div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/discover.js') }}"></script>{% endblock %}

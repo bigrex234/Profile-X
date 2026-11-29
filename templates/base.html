@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080910">
+  <meta name="description" content="PROFILE-X — public TikTok profile lookup and creator analytics.">
+  <title>{% block title %}PROFILE-X — Creator Intelligence{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="/"><span class="brand-mark">P<span>X</span></span><span>PROFILE<span class="brand-dash">-X</span><small>CREATOR INTELLIGENCE</small></span></a>
+    <nav><a href="/discover">Discover</a><a href="/compare">Compare</a><a href="/about">About</a></nav>
+    <a class="nav-cta" href="/#search">Explore <span>↗</span></a>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="footer wrap"><a class="brand small-brand" href="/">PROFILE<span class="brand-dash">-X</span></a><span>Public profile insights. No account required.</span><span>Independent tool · Not affiliated with TikTok</span></footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
